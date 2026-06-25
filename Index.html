@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍮 Warung Gaul - Arya & Risa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #f4f6f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 35px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+
+        .header .subtitle {
+            color: #ff6b81;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .header .warung-name {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #2d3436;
+            margin: 6px 0 2px;
+        }
+
+        .header .warung-name span {
+            color: #ff6b81;
+        }
+
+        .header .owner {
+            font-size: 1rem;
+            color: #636e72;
+            font-weight: 600;
+        }
+
+        .header .owner i {
+            color: #ff6b81;
+        }
+
+        .header .owner .heart {
+            color: #ff6b81;
+            animation: pulse 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .header .tagline {
+            color: #b2bec3;
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        .header .whatsapp-link {
+            display: inline-block;
+            margin-top: 12px;
+            background: #25D366;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .header .whatsapp-link:hover {
+            background: #128C7E;
+            transform: scale(1.02);
+        }
+
+        .header .whatsapp-link i {
+            margin-right: 8px;
+        }
+
+        /* ===== MENU GRID ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* ===== CARD PRODUK ===== */
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 20px 18px 18px;
+            border: 1px solid #f0f2f5;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #ff6b81;
+            box-shadow: 0 16px 40px rgba(255, 107, 129, 0.08);
+        }
+
+        .card .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2d3436;
+        }
+
+        .card .price {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ff6b81;
+            margin: 2px 0 4px;
+        }
+
+        .card .desc {
+            font-size: 0.8rem;
+            color: #b2bec3;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .card .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 14px;
+        }
+
+        .card .badge-group .badge {
+            background: #f0f2f5;
+            color: #636e72;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-order {
+            display: block;
+            width: 100%;
+            background: #ff6b81;
+            color: white;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 10px 0;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-order:hover {
+            background: #e8435e;
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(255, 107, 129, 0.25);
+        }
+
+        /* ===== MODAL / POPUP FORM ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 30px;
+            padding: 35px 30px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal h2 {
+            font-size: 1.3rem;
+            color: #2d3436;
+            margin-bottom: 6px;
+        }
+
+        .modal .modal-sub {
+            color: #b2bec3;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .modal .modal-produk {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            font-weight: 600;
+            color: #2d3436;
+            font-size: 0.95rem;
+            border-left: 4px solid #ff6b81;
+        }
+
+        .modal label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2d3436;
+            display: block;
+            margin-top: 14px;
+            margin-bottom: 4px;
+        }
+
+        .modal input, .modal textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 16px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            outline: none;
+            background: #fafafa;
+        }
+
+        .modal input:focus, .modal textarea:focus {
+            border-color: #ff6b81;
+            background: white;
+        }
+
+        .modal textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .modal .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .modal .btn-group button {
+            flex: 1;
+            padding: 12px 0;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .modal .btn-group .btn-cancel {
+            background: #f0f2f5;
+            color: #636e72;
+        }
+
+        .modal .btn-group .btn-cancel:hover {
+            background: #e9ecef;
+        }
+
+        .modal .btn-group .btn-send {
+            background: #25D366;
+            color: white;
+        }
+
+        .modal .btn-group .btn-send:hover {
+            background: #128C7E;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.25);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f2f5;
+            text-align: center;
+            color: #b2bec3;
+            font-size: 0.75rem;
+        }
+
+        .footer strong {
+            color: #2d3436;
+            font-weight: 600;
+        }
+
+        .footer .love {
+            color: #ff6b81;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .container { padding: 20px 15px; }
+            .header .warung-name { font-size: 2rem; }
+            .menu-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+            .card { padding: 16px 14px; }
+            .modal { padding: 25px 20px; }
+        }
+
+        @media (max-width: 420px) {
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <div class="subtitle">✦ online shop ✦</div>
+        <div class="warung-name">WARUNG <span>GAUL</span></div>
+        <div class="owner">
+            <i class="fas fa-crown" style="color:#fdcb6e;"></i>
+            <strong>Arya</strong>
+            <span class="heart"><i class="fas fa-heart"></i></span>
+            <strong>Risa</strong>
+            <i class="fas fa-crown" style="color:#fdcb6e;"></i>
+            <span style="display:block;font-size:0.65rem;color:#b2bec3;font-weight:400;">xixixi</span>
+        </div>
+        <div class="tagline">— manisan & camilan kekinian —</div>
+        <a href="https://wa.me/6285603825315" target="_blank" class="whatsapp-link">
+            <i class="fab fa-whatsapp"></i> +62 856-0382-5315
+        </a>
+    </div>
+
+    <!-- ===== MENU GRID ===== -->
+    <div class="menu-grid" id="menuGrid">
+        <!-- Semua card akan di-generate oleh JavaScript biar rapi -->
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        <strong>WARUNG GAUL</strong> &nbsp;·&nbsp; Arya <span class="love">❤️</span> Risa<br>
+        © 2026 — Made with <span class="love">♥</span> & kopi
+    </div>
+
+</div>
+
+<!-- ===== MODAL FORM PESANAN ===== -->
+<div class="modal-overlay" id="modalOrder">
+    <div class="modal">
+        <h2>📦 Isi Data Pemesan</h2>
+        <div class="modal-sub">Lengkapi data di bawah untuk melanjutkan pesanan.</div>
+
+        <div class="modal-produk" id="modalProduk">🍮 Puding Keju Oles (Rp 8.000)</div>
+
+        <label for="namaPemesan"><i class="fas fa-user"></i> Nama Lengkap</label>
+        <input type="text" id="namaPemesan" placeholder="contoh: Budi Santoso">
+
+        <label for="noHpPemesan"><i class="fas fa-phone"></i> Nomor HP</label>
+        <input type="text" id="noHpPemesan" placeholder="contoh: 08123456789">
+
+        <label for="alamatPemesan"><i class="fas fa-map-pin"></i> Alamat Lengkap</label>
+        <textarea id="alamatPemesan" placeholder="contoh: Jl. Mawar No. 12, Rt 02 Rw 03, Kel. Sukamaju, Kec. Sukasari, Kota Bandung"></textarea>
+
+        <div class="btn-group">
+            <button class="btn-cancel" onclick="closeModal()">Batal</button>
+            <button class="btn-send" onclick="sendOrder()"><i class="fab fa-whatsapp"></i> Kirim Pesanan</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+    // ===== DATA MENU =====
+    const menuData = [
+        { icon: '🍮', name: 'Puding Keju Oles', price: 'Rp 8.000', desc: 'Puding lembut dengan olesan keju creamy.', badges: ['🧀 Keju', '🥄 Dessert'] },
+        { icon: '🍓', name: 'Puding Stroberi', price: 'Rp 7.000', desc: 'Puding rasa stroberi segar.', badges: ['🍓 Stroberi', '🌸 Segar'] },
+        { icon: '🍫', name: 'Puding Coklat', price: 'Rp 7.000', desc: 'Puding rasa coklat legit.', badges: ['🍫 Coklat', '🤎 Legit'] },
+        { icon: '🥭', name: 'Puding Mangga', price: 'Rp 7.000', desc: 'Puding rasa mangga manis tropis.', badges: ['🥭 Mangga', '🌞 Tropis'] },
+        { icon: '🍵', name: 'Puding Matcha', price: 'Rp 7.000', desc: 'Puding rasa matcha khas Jepang.', badges: ['🍵 Matcha', '🇯🇵 Premium'] },
+        { icon: '🍌', name: 'Es Kul-Kul Pisang Coklat', price: 'Rp 5.000', desc: 'Pisang beku coklat + meses warna-warni.', badges: ['🍌 Pisang', '🍫 Coklat', '🌈 Meses'] },
+        { icon: '🧀', name: 'Es Kul-Kul Pisang Keju', price: 'Rp 6.000', desc: 'Pisang beku dilapisi keju creamy.', badges: ['🍌 Pisang', '🧀 Keju', '✨ Creamy'] },
+        { icon: '🧀', name: 'Keju Roll Original', price: 'Rp 10.000', desc: 'Keju batang lumpia garing gurih.', badges: ['🧀 Keju', '🌯 Lumpia', '🔥 Garing'] },
+        { icon: '🌶️', name: 'Keju Roll Pedas', price: 'Rp 11.000', desc: 'Keju roll taburan bubuk cabai pedas.', badges: ['🧀 Keju', '🌶️ Pedas', '🔥 Spicy'] },
+        { icon: '🍬', name: 'Keju Roll Manis', price: 'Rp 11.000', desc: 'Keju roll taburan gula & keju parut.', badges: ['🧀 Keju', '🍬 Manis', '✨ Gula'] }
+    ];
+
+    // ===== RENDER MENU =====
+    const grid = document.getElementById('menuGrid');
+    menuData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <span class="icon">${item.icon}</span>
+            <h3>${item.name}</h3>
+            <div class="price">${item.price}</div>
+            <div class="desc">${item.desc}</div>
+            <div class="badge-group">
+                ${item.badges.map(b => `<span class="badge">${b}</span>`).join('')}
+            </div>
+            <a href="#" class="btn-order" data-name="${item.name}" data-price="${item.price}">
+                <i class="fab fa-whatsapp"></i> Pesan
+            </a>
+        `;
+        grid.appendChild(card);
+    });
+
+    // ===== MODAL LOGIC =====
+    let selectedProduct = '';
+
+    document.querySelectorAll('.btn-order').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const name = this.getAttribute('data-name');
+            const price = this.getAttribute('data-price');
+            selectedProduct = `${name} (${price})`;
+            document.getElementById('modalProduk').innerText = `🍽️ ${selectedProduct}`;
+            document.getElementById('modalOrder').classList.add('active');
+        });
+    });
+
+    function closeModal() {
+        document.getElementById('modalOrder').classList.remove('active');
+        document.getElementById('namaPemesan').value = '';
+        document.getElementById('noHpPemesan').value = '';
+        document.getElementById('alamatPemesan').value = '';
+    }
+
+    function sendOrder() {
+        const nama = document.getElementById('namaPemesan').value.trim();
+        const noHp = document.getElementById('noHpPemesan').value.trim();
+        const alamat = document.getElementById('alamatPemesan').value.trim();
+
+        if (!nama || !noHp || !alamat) {
+            alert('⚠️ Harap isi semua data dengan lengkap, Bang!');
+            return;
+        }
+
+        const noWa = '6285603825315';
+        const pesan = `Halo Kak! Saya mau pesan:\n\n📦 ${selectedProduct}\n\n👤 Nama: ${nama}\n📞 No HP: ${noHp}\n📍 Alamat: ${alamat}\n\nTerima kasih! 🙏`;
+
+        const url = `https://wa.me/${noWa}?text=${encodeURIComponent(pesan)}`;
+        window.open(url, '_blank');
+        closeModal();
+    }
+
+    // ===== TUTUP MODAL JIKA KLIK DI LUAR =====
+    document.getElementById('modalOrder').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    console.log('🍮 WARUNG GAUL — Arya & Risa 💕');
+    console.log('📞 +6285603825315');
+    console.log('✅ Pesanan + Alamat otomatis terkirim!');
+</script>
+
+</body>
+</html>
